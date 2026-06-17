@@ -1,0 +1,183 @@
+
+.about-coral-theme {
+    min-height: calc(100vh - 80px);
+    background-color: #F0EBE4;
+    padding: 80px 5vw 100px;
+}
+
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    letter-spacing: 10px;
+    color: #5B5552;
+    margin-bottom: 60px;
+    text-align: center;
+    position: relative;
+}
+
+
+.main-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background-color: #D48166;
+    margin: 16px auto 0;
+    border-radius: 2px;
+}
+
+
+.about-cards-container {
+    display: grid;
+    /* ✅ 프로필 카드는 전체 너비, 나머지는 3열 그리드 */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+.profile-card {
+    grid-column: 1 / -1;
+}
+
+
+.modern-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 4px 24px rgba(91, 85, 82, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.modern-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 36px rgba(91, 85, 82, 0.14);
+}
+
+.card-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #D48166;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(212, 129, 102, 0.2);
+}
+
+.card-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.card-text {
+    flex: 1;
+}
+
+
+.intro-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #5B5552;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    font-weight: 400;
+}
+
+.intro-p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    color: #7A736E;
+    line-height: 1.9;
+}
+
+
+.card-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #5B5552;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.card-text p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    color: #7A736E;
+    line-height: 1.8;
+}
+
+.card-icon {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #F5EFE6;
+    border: 1px solid rgba(91, 85, 82, 0.08);
+}
+
+.profile-card .card-icon {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+}
+
+.card-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.highlight {
+    color: #D48166;
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .about-cards-container {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        grid-column: auto;
+    }
+
+    .main-title {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-coral-theme {
+        padding: 60px 1.5rem 80px;
+    }
+
+    .modern-card {
+        padding: 28px 24px;
+    }
+
+    .card-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .card-icon {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile-card .card-icon {
+        width: 120px;
+        height: 120px;
+    }
+}
